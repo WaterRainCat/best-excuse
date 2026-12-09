@@ -44,6 +44,9 @@ def main() -> None:
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(text)
     os.replace(tmp, target)
+    # The grader reads outputs as another user: make the final file
+    # world-readable regardless of the process umask.
+    os.chmod(target, 0o644)
     with open(target, "r", encoding="utf-8") as f:
         back = f.read()
     assert back == text, "read-back mismatch"
